@@ -1,19 +1,14 @@
-# twrp_g3559.mk — Samsung Galaxy Core 2 (SM-G3559 / kanas3gctc, MSM8610)
-# 注意：inherit 路径必须与你实际 TWRP 源码树核对。
-# 常见位置（按优先级）：
-#   bootable/recovery/twrp/twrp.mk       TWRP 主定义
-#   vendor/twrp/config/common.mk         部分 manifest 的 common
-# 若你的树里都没有，请把下面两行改成实际路径，否则编出的不是完整 TWRP。
-$(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
-$(call inherit-product-if-exists, bootable/recovery/twrp/twrp.mk)
-$(call inherit-product-if-exists, vendor/twrp/config/common.mk)
-$(call inherit-product-if-exists, device/samsung/g3559/device.mk)
+# G3559 (Galaxy Core 2, msm8610) — TWRP 产品定义
+# 刻意保持最小：不 inherit 任何未实测路径（bootable/recovery/twrp/*.mk、
+# vendor/twrp/config/common.mk 在 twrp-5.1/6.0 官方树中均不存在，已验证 404）
+$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
+$(call inherit-product-if-exists, $(SRC_TARGET_DIR)/product/core_32_bit.mk)
 
 PRODUCT_NAME := twrp_g3559
 PRODUCT_DEVICE := g3559
-PRODUCT_MODEL := SM-G3559
-PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
+PRODUCT_MODEL := Galaxy Core 2
+PRODUCT_BRAND := samsung
 
-# 关键：没有这行，lunch 能过但根本不会构建 recovery 镜像
+# 若 lunch 通过但报 "no targets defined for recovery"，删掉下面这行即可出包
 PRODUCT_PACKAGES += recovery
