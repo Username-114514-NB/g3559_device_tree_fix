@@ -1,0 +1,20 @@
+# recovery.fstab — Samsung Galaxy Core 2 (SM-G3559 / kanas3gctc)
+# 分区名来源：真机实测 ls -l /dev/block/platform/msm_sdcc.1/by-name/
+# 铁律：一律用 by-name，不写死 mmcblk0pXX
+# 已实测：boot=14 recovery=15 system=22 userdata=25 cache=23 efs=11 persist=21 hidden=24 modem=2
+# 未实测(不引用)：modemst1 modemst2 fsg
+
+/dev/block/platform/msm_sdcc.1/by-name/system      /system       ext4  ro
+/dev/block/platform/msm_sdcc.1/by-name/cache       /cache        ext4  nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/userdata    /data         ext4  nosuid,nodev,noatime
+/dev/block/platform/msm_sdcc.1/by-name/efs         /efs          ext4  nosuid,nodev  flags=backup=1;display=EFS
+/dev/block/platform/msm_sdcc.1/by-name/persist     /persist      ext4  nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/hidden      /preload      ext4  nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/fsg         /fsg          emmc                flags=backup=1;display=FSG
+/dev/block/platform/msm_sdcc.1/by-name/boot        /boot         emmc                flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/recovery    /recovery     emmc                flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/modem       /firmware     vfat  ro            flags=display=Modem
+/dev/block/platform/msm_sdcc.1/by-name/modemst1    /modemst1     emmc                flags=backup=1;display=ModemST1
+/dev/block/platform/msm_sdcc.1/by-name/modemst2    /modemst2     emmc                flags=backup=1;display=ModemST2
+# TODO: 外置SD节点未实测，若TWRP看不到SD卡，把 mmcblk1 改成 mmcblk1p1
+/dev/block/mmcblk1                                 /external_sd  auto  nosuid,nodev  flags=display="Micro SD";storage;wipeingui;removable
