@@ -1,5 +1,5 @@
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_g3559.mk
+    $(LOCAL_DIR)/twrp_g3559
 
 COMMON_LUNCH_CHOICES := \
-    omni_g3559-eng
+    twrp_g3559-eng

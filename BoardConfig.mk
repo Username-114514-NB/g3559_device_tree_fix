@@ -33,7 +33,7 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1073741824
 
 # ===== 显示 =====
 TARGET_USERIMAGES_USE_EXT4 := true
-BOARD_EGL_CFG := device/samsung/g3559/egl.cfg
+# BOARD_EGL_CFG 已删除：仓库无此文件，TWRP 用软件渲染不需要
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 RECOVERY_GRAPHICS_USE_LINELENGTH := true
 TARGET_SCREEN_WIDTH := 480
@@ -57,5 +57,6 @@ TW_OEM_BUILD := true
 
 # ===== 其它 =====
 BOARD_HAS_NO_SELECT_BUTTON := true
-TW_BRIGHTNESS_PATH := /sys/class/backlight/lcd-brightness/brightness
+TW_BRIGHTNESS_PATH := /sys/class/leds/lcd-backlight/brightness
 TW_SECONDARY_BRIGHTNESS_PATH := /sys/class/leds/lcd-backlight/brightness
+TW_BRIGHTNESS_PATH_SECONDARY := /sys/class/backlight/lcd-brightness/brightness
