@@ -1,0 +1,32 @@
+# recovery.fstab  —  Samsung Galaxy Core 2 (SM-G3559 / kanas3gctc)
+# 分区号/名称来源：真机实测 /dev/block/platform/msm_sdcc.1/by-name/ (2026-12-31 核对)
+# 铁律：一律用 by-name 名字，绝不写死 mmcblk0pXX（不同批次分区号会变）
+#
+# 真机对照表（勿改，仅供核对）：
+#   boot=mmcblk0p14  recovery=mmcblk0p15  system=mmcblk0p22
+#   userdata=mmcblk0p25  cache=mmcblk0p23  efs=mmcblk0p11
+#   persist=mmcblk0p21  hidden=mmcblk0p24  modem=mmcblk0p2
+#   modemst1=mmcblk0p12  modemst2=mmcblk0p13  fsg=mmcblk0p18
+
+# ---- 可挂载文件系统 ----
+/dev/block/platform/msm_sdcc.1/by-name/system   /system    ext4    ro                       flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/cache    /cache     ext4    nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/userdata /data      ext4    nosuid,nodev,noatime     flags=length=0;backup=1
+/dev/block/platform/msm_sdcc.1/by-name/efs      /efs       ext4    nosuid,nodev             flags=backup=1;display=EFS
+/dev/block/platform/msm_sdcc.1/by-name/persist  /persist   ext4    nosuid,nodev             flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/hidden   /preload   ext4    nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/fsg      /fsg       ext4    nosuid,nodev             flags=backup=1
+
+# ---- 原始分区（emmc，不可挂载，仅备份/刷写）----
+/dev/block/platform/msm_sdcc.1/by-name/boot     /boot      emmc                            flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/recovery /recovery  emmc                            flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/modem    /firmware  vfat    ro                      flags=display=Modem
+/dev/block/platform/msm_sdcc.1/by-name/modemst1 /modemst1  emmc                            flags=backup=1;display=ModemST1
+/dev/block/platform/msm_sdcc.1/by-name/modemst2 /modemst2  emmc                            flags=backup=1;display=ModemST2
+/dev/block/platform/msm_sdcc.1/by-name/sbl1     /sbl1      emmc                            flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/aboot    /aboot     emmc                            flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/tz       /tz        emmc                            flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/rpm      /rpm       emmc                            flags=backup=1
+
+# ---- 存储 ----
+/dev/block/mmcblk1                              /external_sd  auto    nosuid,nodev         flags=display="Micro SD";storage;wipeingui;removable
