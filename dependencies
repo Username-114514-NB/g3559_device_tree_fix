@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 无外部依赖：单设备树，不需要合并任何 remote manifest -->
+<manifest>
+</manifest>
