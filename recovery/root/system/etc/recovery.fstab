@@ -1,20 +1,13 @@
-# recovery.fstab — Samsung Galaxy Core 2 (SM-G3559 / kanas3gctc)
-# 分区名来源：真机实测 ls -l /dev/block/platform/msm_sdcc.1/by-name/
-# 铁律：一律用 by-name，不写死 mmcblk0pXX
-# 已实测：boot=14 recovery=15 system=22 userdata=25 cache=23 efs=11 persist=21 hidden=24 modem=2
-# 未实测(不引用)：modemst1 modemst2 fsg
-
-/dev/block/platform/msm_sdcc.1/by-name/system      /system       ext4  ro
-/dev/block/platform/msm_sdcc.1/by-name/cache       /cache        ext4  nosuid,nodev
-/dev/block/platform/msm_sdcc.1/by-name/userdata    /data         ext4  nosuid,nodev,noatime
-/dev/block/platform/msm_sdcc.1/by-name/efs         /efs          ext4  nosuid,nodev  flags=backup=1;display=EFS
-/dev/block/platform/msm_sdcc.1/by-name/persist     /persist      ext4  nosuid,nodev
-/dev/block/platform/msm_sdcc.1/by-name/hidden      /preload      ext4  nosuid,nodev
-/dev/block/platform/msm_sdcc.1/by-name/fsg         /fsg          emmc                flags=backup=1;display=FSG
-/dev/block/platform/msm_sdcc.1/by-name/boot        /boot         emmc                flags=backup=1
-/dev/block/platform/msm_sdcc.1/by-name/recovery    /recovery     emmc                flags=backup=1
-/dev/block/platform/msm_sdcc.1/by-name/modem       /firmware     vfat  ro            flags=display=Modem
-/dev/block/platform/msm_sdcc.1/by-name/modemst1    /modemst1     emmc                flags=backup=1;display=ModemST1
-/dev/block/platform/msm_sdcc.1/by-name/modemst2    /modemst2     emmc                flags=backup=1;display=ModemST2
-# TODO: 外置SD节点未实测，若TWRP看不到SD卡，把 mmcblk1 改成 mmcblk1p1
-/dev/block/mmcblk1                                 /external_sd  auto  nosuid,nodev  flags=display="Micro SD";storage;wipeingui;removable
+# G3559 (msm8610) TWRP fstab
+# 注意：fsg 必须是 emmc，写成 ext4 会格式化掉 EFS/IMEI
+#       引导链(sbl1/aboot/tz/rpm)刻意不列，TWRP 不接管
+/boot         emmc      /dev/block/mmcblk0p9
+/recovery     emmc      /dev/block/mmcblk0p10
+/system       ext4      /dev/block/mmcblk0p14
+/cache        ext4      /dev/block/mmcblk0p17
+/data         ext4      /dev/block/mmcblk0p19
+/efs          ext4      /dev/block/mmcblk0p3  flags=display="EFS";backup=1;flashimg=1
+/modemst1     emmc      /dev/block/mmcblk0p11 flags=backup=1
+/modemst2     emmc      /dev/block/mmcblk0p12 flags=backup=1
+/fsg          emmc      /dev/block/mmcblk0p13 flags=backup=1
+/external_sd  vfat      /dev/block/mmcblk1p1  flags=display="MicroSD";storage;wipeingui;removable
