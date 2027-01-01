@@ -2,7 +2,7 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
 $(call inherit-product-if-exists, $(SRC_TARGET_DIR)/product/core_32_bit.mk)
 
-PRODUCT_NAME := omni_g3559
+PRODUCT_NAME := twrp_g3559
 PRODUCT_DEVICE := g3559
 PRODUCT_MANUFACTURER := samsung
 PRODUCT_MODEL := Galaxy Core 2
