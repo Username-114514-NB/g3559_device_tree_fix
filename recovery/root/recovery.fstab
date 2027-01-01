@@ -1,13 +1,20 @@
-# G3559 (msm8610) TWRP fstab
-# 注意：fsg 必须是 emmc，写成 ext4 会格式化掉 EFS/IMEI
-#       引导链(sbl1/aboot/tz/rpm)刻意不列，TWRP 不接管
-/boot         emmc      /dev/block/mmcblk0p9
-/recovery     emmc      /dev/block/mmcblk0p10
-/system       ext4      /dev/block/mmcblk0p14
-/cache        ext4      /dev/block/mmcblk0p17
-/data         ext4      /dev/block/mmcblk0p19
-/efs          ext4      /dev/block/mmcblk0p3  flags=display="EFS";backup=1;flashimg=1
-/modemst1     emmc      /dev/block/mmcblk0p11 flags=backup=1
-/modemst2     emmc      /dev/block/mmcblk0p12 flags=backup=1
-/fsg          emmc      /dev/block/mmcblk0p13 flags=backup=1
-/external_sd  vfat      /dev/block/mmcblk1p1  flags=display="MicroSD";storage;wipeingui;removable
+# G3559 (SM-G3559 / kanas3gctc, msm8610) TWRP fstab
+# 分区来源: 实机 /dev/block/platform/msm_sdcc.1/by-name/
+# 实测: boot=p14 recovery=p15 system=p22 cache=p23 userdata=p25
+#       efs=p11 persist=p21 hidden=p24 modem=p2
+#       modemst1=p12 modemst2=p13 fsg=p18
+# 引导链 sbl1(p3)/aboot(p6)/rpm(p7)/tz(p8) 不列，TWRP 不接管
+
+/dev/block/platform/msm_sdcc.1/by-name/system      /system      ext4   ro                   flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/cache       /cache       ext4   nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/userdata    /data        ext4   nosuid,nodev,noatime flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/efs         /efs         ext4   nosuid,nodev         flags=display="EFS";backup=1
+/dev/block/platform/msm_sdcc.1/by-name/persist     /persist     ext4   nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/hidden      /preload     ext4   nosuid,nodev
+/dev/block/platform/msm_sdcc.1/by-name/boot        /boot        emmc                        flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/recovery    /recovery    emmc                        flags=backup=1
+/dev/block/platform/msm_sdcc.1/by-name/modem       /firmware    vfat   ro                   flags=display=Modem
+/dev/block/platform/msm_sdcc.1/by-name/modemst1    /modemst1    emmc                        flags=backup=1;display=ModemST1
+/dev/block/platform/msm_sdcc.1/by-name/modemst2    /modemst2    emmc                        flags=backup=1;display=ModemST2
+/dev/block/platform/msm_sdcc.1/by-name/fsg         /fsg         emmc                        flags=backup=1;display=FSG
+/dev/block/mmcblk1p1                               /external_sd vfat   nosuid,nodev         flags=display="MicroSD";storage;wipeingui;removable
