@@ -22,7 +22,7 @@ BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_TAGS_OFFSET := 0x00000100
 BOARD_SECOND_OFFSET := 0x00f00000
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 androidboot.hardware=qcom
+BOARD_KERNEL_CMDLINE := console=null androidboot.console=null androidboot.hardware=qcom
 BOARD_FLASH_BLOCK_SIZE := 131072
 
 # Recovery（12MB 分区上限，裁剪以控体积）
