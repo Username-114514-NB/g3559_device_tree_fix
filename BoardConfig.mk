@@ -22,19 +22,10 @@ BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_TAGS_OFFSET := 0x00000100
 BOARD_SECOND_OFFSET := 0x00f00000
-# 与实机原厂 boot 头 .config 逐字一致（cc4b7edc33857c10ed8ec21701929e3d）
 BOARD_KERNEL_CMDLINE := console=null androidboot.console=null androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37
 BOARD_FLASH_BLOCK_SIZE := 131072
 
-# 原厂 boot 带 486K dt.img，recovery 必须同样带 DTB 才能起
-# 把原厂 dt.img 放到 prebuilt/dt.img 后自动通过 --dt 打进 recovery.img
-# 若 CI 用新版 mkbootimg.py 不认 --dt，改成 --dtb
-ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/dt.img),)
-BOARD_MKBOOTIMG_ARGS += --dt $(DEVICE_PATH)/prebuilt/dt.img
-endif
-
-# 如原厂 boot 解出的 base/offsets/pagesize 与上面默认值不同，
-# 可在 prebuilt/stock_boot_args.mk 里覆盖 BOARD_MKBOOTIMG_ARGS，无需改本文件
+# 原厂头参数自动覆盖（含 --dt 486K），必须放最后
 -include $(DEVICE_PATH)/prebuilt/stock_boot_args.mk
 
 # Recovery（12MB 分区上限，裁剪以控体积）
@@ -51,10 +42,14 @@ TW_EXCLUDE_NTFS := true
 TW_EXCLUDE_ENCRYPTED_BACKUPS := true
 TW_INCLUDE_CRYPTO := false
 
-# 屏幕 480x800 -> 自动选 portrait_mdpi
+# 屏幕 480x800
 TARGET_SCREEN_WIDTH := 480
 TARGET_SCREEN_HEIGHT := 800
 TARGET_SCREEN_DENSITY := 207
 
 # 外置卡
 RECOVERY_SDCARD_ON_DATA := true
+
+# 开启额外语言，确保 twres/languages/zh_CN.xml 被编进 ramdisk
+TW_EXTRA_LANGUAGES := true
+TW_DEFAULT_LANGUAGE := en
