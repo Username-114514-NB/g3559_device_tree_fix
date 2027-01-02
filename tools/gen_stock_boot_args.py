@@ -39,12 +39,7 @@ lines = [
     'BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)',
     'BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)',
     'BOARD_MKBOOTIMG_ARGS += --second_offset $(BOARD_KERNEL_SECOND_OFFSET)',
-    '',
-    '# 若原厂带 486K dt.img，只加这一次，避免重复 --dt',
-    'ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/dt.img),)',
-    'BOARD_MKBOOTIMG_ARGS += --dt $(DEVICE_PATH)/prebuilt/dt.img',
-    'endif',
-]
+    '',]
 
 with open(out, 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
