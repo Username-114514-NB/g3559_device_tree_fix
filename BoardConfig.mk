@@ -25,7 +25,12 @@ BOARD_SECOND_OFFSET := 0x00f00000
 BOARD_KERNEL_CMDLINE := console=null androidboot.console=null androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37
 BOARD_FLASH_BLOCK_SIZE := 131072
 
-# 原厂头参数自动覆盖（含 --dt 486K），必须放最后
+# 原厂 boot 带 486K dt.img，recovery 必须同样带 DTB 才能起
+ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/dt.img),)
+BOARD_MKBOOTIMG_ARGS += --dt $(DEVICE_PATH)/prebuilt/dt.img
+endif
+
+# 原厂头参数自动覆盖（只追加 offset，不碰 --dt），必须放最后
 -include $(DEVICE_PATH)/prebuilt/stock_boot_args.mk
 
 # Recovery（12MB 分区上限，裁剪以控体积）
@@ -50,6 +55,7 @@ TARGET_SCREEN_DENSITY := 207
 # 外置卡
 RECOVERY_SDCARD_ON_DATA := true
 
-# 开启额外语言，确保 twres/languages/zh_CN.xml 被编进 ramdisk
-TW_EXTRA_LANGUAGES := true
+# 中文单独放 recovery/root/twres/languages/zh_CN.xml，自动进 ramdisk
+# 不开 TW_EXTRA_LANGUAGES，避免整套亚洲语言撑爆 12MB recovery 分区
+TW_EXTRA_LANGUAGES := false
 TW_DEFAULT_LANGUAGE := en
